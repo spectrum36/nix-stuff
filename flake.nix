@@ -43,6 +43,7 @@
           ./llm.nix
           ./mouse.nix
           ./sudoless.nix
+          ./packages.nix
           sops-nix.nixosModules.sops
           hermes-agent.nixosModules.default
           sharktasks.nixosModules.default

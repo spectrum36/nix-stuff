@@ -1,7 +1,7 @@
 --autostart
 hl.on("hyprland.start", function ()
 --hl.exec_cmd("discord --enable-features=UseOzonePlatform,WebRTCPipeWireCapturer --ozone-platform=wayland")
-hl.exec_cmd("noctalia-shell")
+hl.exec_cmd("noctalia")
 hl.exec_cmd("easyeffects -w")
 hl.exec_cmd("hyprpaper")
 hl.exec_cmd("tailscale up")
