@@ -11,6 +11,7 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    musnix.url = "github:musnix/musnix";
     noctalia.url = "github:noctalia-dev/noctalia";
     nixvim.url = "github:spectrum36/shark-nixvim";
     sharktasks.url = "github:spectrum36/shark-task";
@@ -23,6 +24,7 @@
   outputs = {
     hermes-agent,
     home-manager,
+    musnix,
     nixpkgs,
     nixvim,
     noctalia,
@@ -44,6 +46,10 @@
           ./mouse.nix
           ./sudoless.nix
           ./packages.nix
+          ./network.nix
+          ./system.nix
+          ./lmms.nix
+          musnix.nixosModules.musnix
           sops-nix.nixosModules.sops
           hermes-agent.nixosModules.default
           sharktasks.nixosModules.default

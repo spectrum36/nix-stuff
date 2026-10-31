@@ -43,6 +43,8 @@
     hyphenDicts.en_US
     git-filter-repo
   ];
+
+  services.openssh.enable = true;
   
   programs = {
       ssh = {
