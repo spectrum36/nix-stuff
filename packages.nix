@@ -42,11 +42,25 @@
     hunspellDicts.en_US
     hyphenDicts.en_US
     git-filter-repo
+    winboat
+    freerdp
+    (pkgs.llama-cpp.override { cudaSupport = true; })
+    ckan
   ];
 
   services.openssh.enable = true;
   
   programs = {
+    nix-ld = {
+      enable = true;
+      libraries = with pkgs; [
+        zstd
+      ];
+    };
+
+    chromium = {
+      enable = true;
+    };
       ssh = {
         systemd-ssh-proxy.enable = false;
         extraConfig = ''
@@ -81,14 +95,6 @@
     firefox = {
       enable = true;
       package = pkgs.firefox-bin;
-    };
-
-    sharktasks = {
-      enable = true;
-      settings = {
-        port = 8089;
-        host = "http://torment-node";
-      };
     };
 
     #fish config

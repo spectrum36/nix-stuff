@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs-master.url = "github:NixOS/nixpkgs/master";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -14,24 +15,24 @@
     musnix.url = "github:musnix/musnix";
     noctalia.url = "github:noctalia-dev/noctalia";
     nixvim.url = "github:spectrum36/shark-nixvim";
-    sharktasks.url = "github:spectrum36/shark-task";
-    opencode.url = "github:anomalyco/opencode/v2.0.9";
-    hermes-agent.url = "github:NousResearch/hermes-agent";
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:denful/import-tree";
+    ftlman = {
+      url ="github:afishhh/ftlman";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
-    hermes-agent,
     home-manager,
     musnix,
     nixpkgs,
+    nixpkgs-master,
     nixvim,
     noctalia,
-    opencode,
     self,
-    sharktasks,
     sops-nix,
+    ftlman,  
     ...
     }@inputs:
     let
@@ -51,15 +52,12 @@
           ./lmms.nix
           musnix.nixosModules.musnix
           sops-nix.nixosModules.sops
-          hermes-agent.nixosModules.default
-          sharktasks.nixosModules.default
           home-manager.nixosModules.home-manager {
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
               extraSpecialArgs = {
                 inherit inputs;
-                hermes-agent = inputs.hermes-agent;
               };
               users.spec = import ./home/home.nix;
             };
@@ -68,8 +66,8 @@
             environment.systemPackages = [
               nixvim.packages.${system}.default
               nixvim.packages.${system}.pvim
-              opencode.packages.${system}.default
               noctalia.packages.${system}.default
+              ftlman.packages.${system}.default
             ];
           }
         ];

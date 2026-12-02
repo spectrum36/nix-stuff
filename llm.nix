@@ -1,8 +1,15 @@
-{ pkgs, ... }: {
+{ inputs, config, pkgs, ... }: 
+let
+  pkgs-master = import inputs.nixpkgs-master {
+    system = pkgs.stdenv.hostPlatform.system;
+    config.allowUnfree = true;
+  };
+in
+{
   services = {
     llama-cpp = {
       enable = true;
-      package = pkgs.llama-cpp.override { 
+      package = pkgs-master.llama-cpp.override { 
         cudaSupport = true;
       };
       settings = {
@@ -27,33 +34,15 @@
             min-p = "0.0";
             presence-penalty = "0.0";
           };
-          "flint-40b" = {
-            hf-repo = "unsloth/flint-GGUF";
-            hf-file = "flint-UD-Q4_K_XL.gguf";
-            alias = "flint-40b";
+          "deepseek-v4-9b" = {
+            hf-repo = "Jackrong/DeepSeek-V4-Pro-Qwen3.5-9B-MTP-GGUF";
+            hf-file = "DeepSeek-V4-Pro-Qwen3.5-9B-MTP-Q4_K_M.gguf";
+            alias = "deepseek-v4-9b";
             ctx-size = "262144";
             rope-scaling = "yarn";
             rope-scale = "2";
             yarn-orig-ctx = "131072";
-            temp = "1.0";
-            top-p = "0.95";
-            top-k = "20";
-            min-p = "0.0";
-            presence-penalty = "0.0";
-          };
-          "qwen3.8-35b-a3b" = {
-            hf-repo = "empero-ai/Qwen3.8-35B-A3B-Distill-GGUF";
-            hf-file = "Qwen3.8-35B-A3B-Q4_K_M.gguf";
-            alias = "qwen3.8-35b-a3b";
-            ctx-size = "262144";
-            rope-scaling = "yarn";
-            rope-scale = "2";
-            yarn-orig-ctx = "131072";
-            temp = "1.0";
-            top-p = "0.95";
-            top-k = "20";
-            min-p = "0.0";
-            presence-penalty = "0.0";
+            spec-type = "draft-mtp";
           };
           "qwen3.5-4b" = {
             hf-repo = "Qwen/Qwen3.5-4B-GGUF";

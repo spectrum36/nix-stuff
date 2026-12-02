@@ -6,8 +6,10 @@
       efi.canTouchEfiVariables = true;
     };
 
+    kernelModules = [ "kvm-intel" ];
+
     kernel.sysctl."vm-swappiness" = 10;
-    kernelPackages = pkgs.linuxPackages_7_2;
+    kernelPackages = pkgs.linuxPackages_latest;
     supportedFilesystems = [ "nfs" ];
   };
 

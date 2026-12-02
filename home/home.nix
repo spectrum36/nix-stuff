@@ -1,6 +1,6 @@
 { config, pkgs, ... }: {
   imports = [
-    ./hermes.nix
+    #./hermes.nix
   ];
   programs.home-manager.enable = true;
   home = {
