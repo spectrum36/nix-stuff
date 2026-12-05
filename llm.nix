@@ -8,7 +8,7 @@ in
 {
   services = {
     llama-cpp = {
-      enable = true;
+      enable = false;
       package = pkgs-master.llama-cpp.override { 
         cudaSupport = true;
       };

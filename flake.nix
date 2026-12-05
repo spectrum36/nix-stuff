@@ -12,11 +12,8 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    musnix.url = "github:musnix/musnix";
     noctalia.url = "github:noctalia-dev/noctalia";
     nixvim.url = "github:spectrum36/shark-nixvim";
-    flake-parts.url = "github:hercules-ci/flake-parts";
-    import-tree.url = "github:denful/import-tree";
     ftlman = {
       url ="github:afishhh/ftlman";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -25,7 +22,6 @@
 
   outputs = {
     home-manager,
-    musnix,
     nixpkgs,
     nixpkgs-master,
     nixvim,
@@ -49,8 +45,6 @@
           ./packages.nix
           ./network.nix
           ./system.nix
-          ./lmms.nix
-          musnix.nixosModules.musnix
           sops-nix.nixosModules.sops
           home-manager.nixosModules.home-manager {
             home-manager = {

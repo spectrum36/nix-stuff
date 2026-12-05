@@ -125,7 +125,7 @@
   #easyeffects stuff
   programs.dconf.enable = true;
   systemd.user.services.easyeffects = {
-    enable = false;
+    enable = true;
     description = "easyeffects";
     wantedBy = [ "default.target" ];
     serviceConfig = {

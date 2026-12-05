@@ -9,7 +9,7 @@
     kernelModules = [ "kvm-intel" ];
 
     kernel.sysctl."vm-swappiness" = 10;
-    kernelPackages = pkgs.linuxPackages_latest;
+    kernelPackages = pkgs.linuxPackages_6_18;
     supportedFilesystems = [ "nfs" ];
   };
 
