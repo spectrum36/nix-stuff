@@ -11,13 +11,13 @@
     gateway.enable = true;
     environmentFiles = [ hermesSopsPath ];
 
-    extraPackages = [ pkgs.mcp-nixos ];
+    #extraPackages = [ pkgs.mcp-nixos ];
 
-    mcpServers = {
-      nixos = {
-        command = "${pkgs.mcp-nixos}/bin/mcp-nixos";
-      };
-    };
+    #mcpServers = {
+    #  nixos = {
+    #    command = "${pkgs.mcp-nixos}/bin/mcp-nixos";
+    #  };
+    #};
 
     settings = {
       model = {

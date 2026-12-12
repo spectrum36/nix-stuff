@@ -94,6 +94,9 @@
             Hostname torment-node
             User spec
             IdentityFile ${sshKey}
+
+          Host *
+            RemoteForward /run/user/1000/discord-ipc-0
         '';
     };
 
@@ -107,19 +110,7 @@
       enable = true;
       package = pkgs.firefox-bin;
     };
-
-    #fish config
-    fish = {
-      enable = true;
-      interactiveShellInit = ''
-        alias update="sudo nix flake update nixvim --flake /etc/nixos && sudo nixos-rebuild switch --flake /etc/nixos"
-        alias upgrade="sudo nix flake update --flake /etc/nixos && sudo nixos-rebuild switch --flake /etc/nixos --upgrade"
-        alias nix-test="sudo nixos-rebuild test"
-        alias config="sudo nvim /etc/nixos/configuration.nix";
-        alias nomad="/home/spec/Projects/python/nomadnet/.venv/bin/nomadnet"
-      '';
-    };
-
+ 
     steam = {
       remotePlay.openFirewall = true;
       dedicatedServer.openFirewall = true;

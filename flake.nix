@@ -12,15 +12,25 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    noctalia.url = "github:noctalia-dev/noctalia";
     nixvim.url = "github:spectrum36/shark-nixvim";
-    ftlman = {
-      url ="github:afishhh/ftlman";
+
+    noctalia = {
+      url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    ftlman = {
+      url = "github:afishhh/ftlman";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    hermes-agent = {
+      url = "github:NousResearch/hermes-agent";
     };
   };
 
   outputs = {
+    ftlman,
+    hermes-agent,
     home-manager,
     nixpkgs,
     nixpkgs-master,
@@ -28,7 +38,6 @@
     noctalia,
     self,
     sops-nix,
-    ftlman,  
     ...
     }@inputs:
     let
@@ -52,6 +61,7 @@
               useUserPackages = true;
               extraSpecialArgs = {
                 inherit inputs;
+                inherit hermes-agent;
               };
               users.spec = import ./home/home.nix;
             };
