@@ -47,6 +47,7 @@
         inherit system;
         specialArgs = { inherit inputs; };
         modules = [
+          ./k3s.nix
           ./configuration.nix
           ./llm.nix
           ./mouse.nix

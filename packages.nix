@@ -62,6 +62,10 @@
   services.openssh.enable = true;
   
   programs = {
+    mosh = {
+      enable = true;
+    };
+
     nix-ld = {
       enable = true;
       libraries = with pkgs; [
@@ -72,9 +76,14 @@
     chromium = {
       enable = true;
     };
-      ssh = {
-        systemd-ssh-proxy.enable = false;
-        extraConfig = ''
+    ssh = {
+      systemd-ssh-proxy.enable = false;
+      extraConfig = ''
+        Host woke-node
+            Hostname woke-node
+            User spec
+            IdentityFile ${sshKey}
+
           Host zero-node
             Hostname zero-node
             User spec
@@ -94,10 +103,7 @@
             Hostname torment-node
             User spec
             IdentityFile ${sshKey}
-
-          Host *
-            RemoteForward /run/user/1000/discord-ipc-0
-        '';
+      '';
     };
 
     hyprland = {

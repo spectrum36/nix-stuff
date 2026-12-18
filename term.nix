@@ -1,4 +1,4 @@
-{
+{ pkgs, ... }: {
   programs = {
     #fish config
     fish = {
@@ -11,10 +11,5 @@
         alias nomad="/home/spec/Projects/python/nomadnet/.venv/bin/nomadnet"
       '';
     };
-
-    starship = {
-      enable = true;
-      format = "$all$nix_shell$nodejs$lua$golang$rust$php$git_branch$git_commit$git_state$git_status\n$username$hostname$directory";
-    };
-  };
+  }; 
 }

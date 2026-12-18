@@ -12,6 +12,11 @@
       owner = "spec";
       group = "users";
     };
+    secrets.token = {
+      sopsfile = ./secrets.yaml;
+      owner = "spec";
+      group = "users";
+    };
   };
 
   home-manager.extraSpecialArgs = {
@@ -136,4 +141,17 @@
 
   #enable docker service
   virtualisation.docker.enable = true;
+
+  #font config
+  fonts = {
+    fontconfig = {
+      enable = true;
+      defaultFonts = {
+        sansSerif = [ "Hack Nerd Font" ];
+        serif = [ "Hack Nerd Font" ];
+        monospace = [ "Hack Nerd Font Mono" ];
+
+      };
+    };
+  };
 }
