@@ -8,7 +8,6 @@
     htop
     freshfetch
     grimblast
-    steam
     (pkgs.discord.override {
       unwrappedDiscord = pkgs.discord.unwrappedDiscord.overrideAttrs (old: {
         nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.jq ];
@@ -55,8 +54,8 @@
     git-filter-repo
     winboat
     freerdp
-    (pkgs.llama-cpp.override { cudaSupport = true; })
     ckan
+    headsetcontrol
   ];
 
   services.openssh.enable = true;
@@ -73,9 +72,6 @@
       ];
     };
 
-    chromium = {
-      enable = true;
-    };
     ssh = {
       systemd-ssh-proxy.enable = false;
       extraConfig = ''
@@ -118,8 +114,13 @@
     };
  
     steam = {
+      enable = true;
+      protontricks.enable = true;
       remotePlay.openFirewall = true;
       dedicatedServer.openFirewall = true;
+      extraCompatPackages = with pkgs; [
+        proton-ge-bin
+      ];
     };
 
     #git config

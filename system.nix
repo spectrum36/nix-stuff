@@ -24,6 +24,7 @@
 
   # nvidia config
   services = {
+    bootvine.enable = true;
     xserver.videoDrivers = [
       "nvidia"
     ];
@@ -66,22 +67,6 @@
         intelBusId = "PCI:0:2:0";
         nvidiaBusId = "PCI:1:0:0";
       };
-    };
-  };
-
-  #nfs stuff
-  fileSystems = {
-    "/home/spec/servers/zero-node" = {
-      device = "zero-node:/home/spec";
-      fsType = "nfs";
-    };
-    "/home/spec/servers/nix-node" = {
-      device = "nix-node:/home/spec";
-      fsType = "nfs";
-    };
-    "/home/spec/servers/torment-node" = {
-      device = "torment-node:/home/spec";
-      fsType = "nfs";
     };
   };
 }

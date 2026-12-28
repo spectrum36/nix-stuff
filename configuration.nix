@@ -13,7 +13,7 @@
       group = "users";
     };
     secrets.token = {
-      sopsfile = ./secrets.yaml;
+      sopsFile = ./secrets.yaml;
       owner = "spec";
       group = "users";
     };
@@ -29,8 +29,18 @@
     "flakes"
   ];
 
-  nix.settings = {
-    cores = 16;
+  nix = {
+    settings = {
+      auto-optimise-store = true;
+    };
+    gc = {
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 14d";
+    };
+    settings = {
+      cores = 16;
+    };
   };
 
   # Set your time zone.
@@ -112,9 +122,6 @@
     };
   };
 
-  #nerdfonts
-  fonts.packages = builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
-
   #xdg config for discord screenshare
   xdg.portal = {
     enable = true;
@@ -144,6 +151,7 @@
 
   #font config
   fonts = {
+    packages = builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
     fontconfig = {
       enable = true;
       defaultFonts = {

@@ -8,7 +8,7 @@ in
 {
   services = {
     llama-cpp = {
-      enable = true;
+      enable = false;
       # Use nixpkgs-master for llama.cpp >= v1.1.1 (build 12977+) which supports Qwen4 qwen4 tokenizer
       package = pkgs-master.llama-cpp.override { 
         cudaSupport = true;

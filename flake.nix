@@ -23,14 +23,15 @@
       url = "github:afishhh/ftlman";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    hermes-agent = {
-      url = "github:NousResearch/hermes-agent";
+    bootvine = {
+      url = "git+https://codeberg.org/wvhulle/bootvine";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
   outputs = {
+    bootvine,
     ftlman,
-    hermes-agent,
     home-manager,
     nixpkgs,
     nixpkgs-master,
@@ -47,7 +48,6 @@
         inherit system;
         specialArgs = { inherit inputs; };
         modules = [
-          ./k3s.nix
           ./configuration.nix
           ./llm.nix
           ./mouse.nix
@@ -56,6 +56,7 @@
           ./network.nix
           ./system.nix
           ./term.nix
+          bootvine.nixosModules.default
           sops-nix.nixosModules.sops
           home-manager.nixosModules.home-manager {
             home-manager = {
@@ -63,7 +64,6 @@
               useUserPackages = true;
               extraSpecialArgs = {
                 inherit inputs;
-                inherit hermes-agent;
               };
               users.spec = import ./home/home.nix;
             };
