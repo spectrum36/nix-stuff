@@ -3,7 +3,7 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
   ];
-
+  
   # SOPS for encrypted secrets (Discord bot credentials)
   sops = {
     age.keyFile = "/home/spec/.config/sops/age/keys.txt";
@@ -23,7 +23,7 @@
     hermesSopsPath = config.sops.secrets."hermes-agent".path;
   };
 
-  system.stateVersion = "25.05";
+  system.stateVersion = "26.11";
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
