@@ -137,7 +137,6 @@
         kdePackages.kate
         #  thunderbird
       ];
-      linger = true;
     };
     extraUsers.spec = {
       shell = pkgs.fish;

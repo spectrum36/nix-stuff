@@ -2,7 +2,6 @@
 { 
   imports = [
     ./environment.nix
-    ./fzfm.nix
   ];
 
   services.openssh.enable = true;
