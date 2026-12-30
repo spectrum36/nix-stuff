@@ -1,17 +1,9 @@
 { config, lib, pkgs, inputs, ... }: {
-  imports = [
-    # Include the results of the hardware scan.
-    ./hardware-configuration.nix
-  ];
-  
-  # SOPS for encrypted secrets (Discord bot credentials)
+  system.stateVersion = "26.11";
+ 
   sops = {
     age.keyFile = "/home/spec/.config/sops/age/keys.txt";
-    secrets."hermes-agent" = {
-      sopsFile = ./secrets/hermes.env.sops;
-      owner = "spec";
-      group = "users";
-    };
+    
     secrets.token = {
       sopsFile = ./secrets.yaml;
       owner = "spec";
@@ -19,11 +11,6 @@
     };
   };
 
-  home-manager.extraSpecialArgs = {
-    hermesSopsPath = config.sops.secrets."hermes-agent".path;
-  };
-
-  system.stateVersion = "26.11";
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
@@ -61,34 +48,84 @@
     LC_TIME = "en_US.UTF-8";
   };
 
-  # Enable the X11 windowing system.
-  # You can disable this if you're only using the Wayland session.
+  networking = {
+    hostName = "nix-nexus"; # Define your hostname.
+    firewall = {
+      enable = true;
+      extraCommands = ''
+        iptables -A nixos-fw -p udp -d 224.0.0.0/4 -j nixos-fw-accept
+        iptables -A nixos-fw -p udp -s 224.0.0.0/4 -j nixos-fw-accept
+      '';
+      allowedTCPPorts = [
+        80
+        443
+        8080
+        8000
+        5000
+        5001
+      ];
+    };
+    networkmanager.enable = true;
+  };
+
+  security = { 
+    rtkit.enable = true;
+
+    sudo.extraRules = [
+      {
+        users = [ "spec" ];
+        commands = [
+          {
+            command = "ALL";
+            options = [ "NOPASSWD" ];
+          }
+        ];
+      }
+    ];
+  };
+  
   services = {
-    xserver.enable = true;
     displayManager.ly = {
       enable = true;
     };
+      
     desktopManager.plasma6.enable = true;
-  };
 
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
-  };
+    #mouse config
+    logiops = {
+      enable = true;
+      config = {
+        devices = [
+          {
+            name = "MX Master 3S";
+            dpi = 3500;
+          }
+        ];
+      };
+    };
+    
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+      jack.enable = true;
+    };
+    
+    pulseaudio.enable = false;
 
-  # Enable CUPS to print documents.
-  services.printing.enable = true;
+    printing.enable = true;
 
-  # Enable sound with pipewire.
-  services.pulseaudio.enable = false;
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    jack.enable = true;
+    tailscale.enable = true;
+
+    xserver = {
+      enable = true;
+      xkb = {
+        layout = "us";
+        variant = "";
+      };
+    };
+
   };
 
   # Define a user account. Don't forget to set a password with 'passwd'.
@@ -158,7 +195,6 @@
         sansSerif = [ "Hack Nerd Font" ];
         serif = [ "Hack Nerd Font" ];
         monospace = [ "Hack Nerd Font Mono" ];
-
       };
     };
   };

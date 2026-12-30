@@ -1,5 +1,4 @@
 { pkgs, config, ... }: {
-  # Use the systemd-boot EFI boot loader.
   boot = {
     loader = {
       limine.enable = true;
@@ -35,6 +34,8 @@
   };
 
   hardware = {
+    logitech.wireless.enable = true;
+
     bluetooth = {
       enable = true;
       powerOnBoot = true;

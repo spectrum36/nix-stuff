@@ -20,7 +20,6 @@
         '';
       });
     })
-    oh-my-fish
     zsh
     wget
     gh

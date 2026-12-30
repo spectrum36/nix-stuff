@@ -3,7 +3,6 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-master.url = "github:NixOS/nixpkgs/master";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -34,7 +33,6 @@
     ftlman,
     home-manager,
     nixpkgs,
-    nixpkgs-master,
     nixvim,
     noctalia,
     self,
@@ -49,23 +47,21 @@
         specialArgs = { inherit inputs; };
         modules = [
           ./configuration.nix
-          ./llm.nix
-          ./mouse.nix
-          ./sudoless.nix
           ./packages.nix
-          ./network.nix
-          ./system.nix
-          ./term.nix
+          ./system/system.nix
+          ./system/hardware-configuration.nix
           bootvine.nixosModules.default
           sops-nix.nixosModules.sops
           home-manager.nixosModules.home-manager {
             home-manager = {
+              backupFileExtension = "bak";
+              overwriteBackup = true;
               useGlobalPkgs = true;
               useUserPackages = true;
               extraSpecialArgs = {
                 inherit inputs;
               };
-              users.spec = import ./home/home.nix;
+              users.spec = ./home/home.nix;
             };
           }
           { 
