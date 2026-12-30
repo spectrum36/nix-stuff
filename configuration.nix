@@ -3,12 +3,6 @@
  
   sops = {
     age.keyFile = "/home/spec/.config/sops/age/keys.txt";
-    
-    secrets.token = {
-      sopsFile = ./secrets.yaml;
-      owner = "spec";
-      group = "users";
-    };
   };
 
   nix.settings.experimental-features = [
