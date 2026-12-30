@@ -1,4 +1,8 @@
 { config, lib, pkgs, inputs, ... }: {
+  imports = [
+    ./ssh.nix
+  ];
+
   system.stateVersion = "26.11";
  
   sops = {
@@ -190,5 +194,9 @@
         monospace = [ "Hack Nerd Font Mono" ];
       };
     };
+  };
+
+  environment.variables = {
+    EDITOR = "nvim";
   };
 }

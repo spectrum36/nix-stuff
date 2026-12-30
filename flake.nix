@@ -46,7 +46,7 @@
         inherit system;
         specialArgs = { inherit inputs; };
         modules = [
-          ./configuration.nix
+          ./config/configuration.nix
           ./packages/packages.nix
           ./system/system.nix
           bootvine.nixosModules.default

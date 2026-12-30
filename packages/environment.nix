@@ -46,5 +46,7 @@
     freerdp
     ckan
     headsetcontrol
+    fzf
+    lsd
   ];
 }

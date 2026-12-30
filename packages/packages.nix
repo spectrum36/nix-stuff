@@ -64,5 +64,9 @@
         obs-gstreamer
       ];
     };
+
+    yazi = {
+      enable = true;
+    };
   };
 }
