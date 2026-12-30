@@ -47,9 +47,8 @@
         specialArgs = { inherit inputs; };
         modules = [
           ./configuration.nix
-          ./packages.nix
+          ./packages/packages.nix
           ./system/system.nix
-          ./system/hardware-configuration.nix
           bootvine.nixosModules.default
           sops-nix.nixosModules.sops
           home-manager.nixosModules.home-manager {

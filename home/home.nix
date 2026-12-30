@@ -1,4 +1,7 @@
 { config, pkgs, ... }: {
+  imports = [
+    ./ssh.nix
+  ];
   programs = {
     home-manager.enable = true;
   
@@ -17,17 +20,6 @@
       };
 
       interactiveShellInit = ''
-        functions --copy fish_prompt _original
-
-        function fish_prompt
-          if test $SHLVL -gt 0
-            set_color cyan
-            echo -n "[nix] "
-            set_color normal
-          end
-
-          _original
-        end
       '';
     };
   };

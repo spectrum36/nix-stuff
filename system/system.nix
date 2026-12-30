@@ -1,4 +1,8 @@
 { pkgs, config, ... }: {
+  imports = [
+    ./hardware-configuration.nix
+  ];
+
   boot = {
     loader = {
       limine.enable = true;
