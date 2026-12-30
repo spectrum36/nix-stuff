@@ -60,6 +60,8 @@
   services.openssh.enable = true;
   
   programs = {
+    fish.enable = true;
+
     mosh = {
       enable = true;
     };
