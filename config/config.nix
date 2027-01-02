@@ -1,6 +1,7 @@
 { config, lib, pkgs, inputs, ... }: {
   imports = [
     ./ssh.nix
+    ./nix.nix
   ];
 
   system.stateVersion = "26.11";
@@ -9,23 +10,11 @@
     age.keyFile = "/home/spec/.config/sops/age/keys.txt";
   };
 
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-
-  nix = {
-    settings = {
-      auto-optimise-store = true;
-    };
-    gc = {
-      automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 14d";
-    };
-    settings = {
-      cores = 16;
-    };
+  nix.settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
   };
 
   # Set your time zone.
@@ -107,7 +96,6 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
     };
     
     pulseaudio.enable = false;
@@ -147,15 +135,7 @@
     };
    };
 
-  # Allow unfree packages
-  nixpkgs = {
-    config = {
-      allowUnfree = true;
-      cudaSupport = true;
-      cudaCapabilities = [ "12.0" ];
-    };
-  };
-
+  
   #xdg config for discord screenshare
   xdg.portal = {
     enable = true;
@@ -168,8 +148,16 @@
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
 
-  #easyeffects stuff
-  programs.dconf.enable = true;
+  programs = {
+    dconf.enable = true;
+
+    nh = {
+      enable = true;
+      clean.enable = true;
+      clean.extraArgs = "--keep-since 4d --keep 3";
+      flake = "/etc/nixos";
+    };
+  };
   systemd.user.services.easyeffects = {
     enable = true;
     description = "easyeffects";

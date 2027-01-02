@@ -15,7 +15,7 @@ hl.monitor({ output = "DP-1", mode = "1920x1080", position = "3840x0", scale = 1
 --local variables
 local mainmod = "SUPER"
 local terminal = "kitty"
-local filemanager = "pcmanfm"
+local filemanager = "kitty yazi"
 local menu = "fuzzel"
 
 --hyprland variables

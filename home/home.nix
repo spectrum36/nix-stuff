@@ -7,7 +7,7 @@
 
       shellAliases = {
         rebuild = "sudo nixos-rebuild switch";
-        upgrade = "sudo nix flake update --flake /etc/nixos && sudo nixos-rebuild switch";
+        upgrade = "sudo nix flake update --flake /etc/nixos";
       };
       
       functions = {

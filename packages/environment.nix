@@ -1,7 +1,8 @@
 { pkgs, ... }: {
   environment.systemPackages = with pkgs; [
+    tree
     htop
-    freshfetch
+    hyfetch
     grimblast
     (pkgs.discord.override {
       unwrappedDiscord = pkgs.discord.unwrappedDiscord.overrideAttrs (old: {
@@ -18,7 +19,6 @@
     zsh
     wget
     gh
-    freshfetch
     fuzzel
     pcmanfm
     grim
@@ -48,5 +48,6 @@
     headsetcontrol
     fzf
     lsd
+    grc
   ];
 }
